@@ -77,3 +77,18 @@ class Check(unittest.TestCase):
             with self.assertRaises(KeyboardInterrupt):
                 m.main()
             self.assertEqual(runner.call_count,1)
+
+    def test_daily_limits_after_partial_failure(self):
+        with patch.dict(os.environ, ONEFEEDAPI_KEY='mock'), patch('monitor.fetch') as fetch:
+            def simulate(source, brand, cap, key):
+                if source == 'Douyin':
+                    raise m.urllib.error.HTTPError('mock', 502, 'Unavailable', {}, None)
+                return self.data[source]
+            fetch.side_effect = simulate
+            for day in ('2026-01-01', '2026-01-01', '2026-01-02'):
+                _, status = m.run(self.tmp, 'MossCup', day, '0.02')
+                self.assertIn('HTTP 502', status['Douyin'])
+                self.assertTrue(status['Bilibili'].startswith('OK'))
+            self.assertEqual(fetch.call_count, 6)
+            self.assertEqual(len({c.args[3] for c in fetch.call_args_list}), 6)
+            self.assertTrue(all(c.args[2] == '0.02' for c in fetch.call_args_list))
