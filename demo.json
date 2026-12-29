@@ -1,0 +1,10 @@
+{
+  "Xiaohongshu":{"code":"ok","data":{"items":[
+    {"id":"x1","title":"MossCup 杯盖有点漏水","text":"换了密封圈还是漏水。"},
+    {"id":"x2","title":"MossCup 小号什么时候补货？"}]}},
+  "Douyin":{"code":"ok","data":{"items":[
+    {"id":"d1","title":"MossCup leaks when I turn it upside down"},
+    {"id":"d2","title":"MossCup 希望增加替换杯盖"}]}},
+  "Bilibili":{"code":"ok","data":{"items":[
+    {"id":"b1","title":"MossCup 一个月使用体验","text":"保温效果不错"}]}}
+}
