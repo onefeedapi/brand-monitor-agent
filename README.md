@@ -2,7 +2,7 @@
 
 A self-hosted agent for tracking public brand mentions across Xiaohongshu (RedNote), Douyin and Bilibili. Give it a brand and a spending limit once. It checks for new posts every UTC day, prioritizes possible product issues and delivers a local HTML brief with source references. No hosted language model or email service is needed.
 
-[中文上手指南](README.zh.md) · [Example report](example.md) · [API documentation](https://onefeedapi.com/)
+[中文上手指南](README.zh.md) · [Example report](example.md) · [API documentation](https://onefeedapi.com/?utm_source=github&utm_medium=referral&utm_campaign=brand-monitor-agent)
 
 ## Run a simulation first
 
@@ -31,7 +31,7 @@ The example permits at most three searches per brand per UTC date at $0.02 each,
 
 ## Inspect the evidence
 
-- The agent reads one latest search page from each of [Xiaohongshu](https://onefeedapi.com/apis/xiaohongshu/notes/search/), [Douyin](https://onefeedapi.com/apis/douyin/videos/search/) and [Bilibili](https://onefeedapi.com/apis/bilibili/videos/search/) via the OneFeedAPI REST API. It uses no social account credentials. Only use data you have permission to process.
+- The agent reads one latest search page from each of [Xiaohongshu](https://onefeedapi.com/apis/xiaohongshu/notes/search/?utm_source=github&utm_medium=referral&utm_campaign=brand-monitor-agent), [Douyin](https://onefeedapi.com/apis/douyin/videos/search/?utm_source=github&utm_medium=referral&utm_campaign=brand-monitor-agent) and [Bilibili](https://onefeedapi.com/apis/bilibili/videos/search/?utm_source=github&utm_medium=referral&utm_campaign=brand-monitor-agent) via the OneFeedAPI REST API. It uses no social account credentials. Only use data you have permission to process.
 - It matches normalized brand text and remembers source IDs. Newly seen means new to this monitor, not necessarily newly published. Counts describe a sample, not platform-wide reach.
 - A small local multinomial naive Bayes classifier learns from the bilingual seed examples in monitor.py. It groups intent and abstains on weak evidence. A potential issue takes priority over other signals. Otherwise the most frequent label guides the suggested action. Reports use deterministic prose. Sarcasm, negation, short posts and ambiguous names can mislead this model. Verify before acting.
 - Read reports/live/&lt;brand hash&gt;/latest.html or the dated archive. Failed sources are marked unavailable. Reports and SQLite store excerpts and URLs in plain text. Keep the folder private and remove it when no longer needed. No posts, emails or messages are sent.
@@ -48,13 +48,13 @@ One brand, one latest-results page per platform. Prices in USD per successful re
 
 | Search | Standard | Higher-priced alternative |
 | --- | ---: | ---: |
-| [Xiaohongshu notes](https://onefeedapi.com/apis/xiaohongshu/notes/search/) | $0.020 | $0.080 |
-| [Douyin videos](https://onefeedapi.com/apis/douyin/videos/search/) | $0.020 | $0.044 |
-| [Bilibili videos](https://onefeedapi.com/apis/bilibili/videos/search/) | $0.002 | — |
+| [Xiaohongshu notes](https://onefeedapi.com/apis/xiaohongshu/notes/search/?utm_source=github&utm_medium=referral&utm_campaign=brand-monitor-agent) | $0.020 | $0.080 |
+| [Douyin videos](https://onefeedapi.com/apis/douyin/videos/search/?utm_source=github&utm_medium=referral&utm_campaign=brand-monitor-agent) | $0.020 | $0.044 |
+| [Bilibili videos](https://onefeedapi.com/apis/bilibili/videos/search/?utm_source=github&utm_medium=referral&utm_campaign=brand-monitor-agent) | $0.002 | — |
 
 Three successful standard searches total **$0.042**. At the same rates, 30 daily checks cost **$1.26**. A failed API call is free. A successful page may contain no new matching posts after filtering. Classification and report generation run locally without extra API charges.
 
-The example cap of $0.02 per request excludes both higher-priced alternatives. Three attempts give a theoretical ceiling of $0.06 per UTC day ($1.80 over 30 UTC days). This assumes one brand, one process and retained state. There is no account-wide or monthly spending control in the script. [Current rates](https://onefeedapi.com/pricing/) apply. Live API use is prepaid with no subscription. New email signups receive $0.10 trial credit and top-ups start at $1.
+The example cap of $0.02 per request excludes both higher-priced alternatives. Three attempts give a theoretical ceiling of $0.06 per UTC day ($1.80 over 30 UTC days). This assumes one brand, one process and retained state. There is no account-wide or monthly spending control in the script. [Current rates](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=brand-monitor-agent) apply. Live API use is prepaid with no subscription. New email signups receive $0.10 trial credit and top-ups start at $1.
 
 ## Data access and permitted use
 
